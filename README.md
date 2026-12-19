@@ -19,6 +19,17 @@ lgraph_server -d run --enable_plugin true
 在 Web 端“创建新项目”中创建点类型 person，主键 id（INT64），并建立唯一索引；创建边类型 email_send，起点和终点均为 person。
 导入数据后，首页卡片显示 default 项目节点数 36692、边数 367662。
 ![屏幕截图1.png](./images/屏幕截图1.png)
+查看数据的基本情况：
+```
+MATCH (n:person) RETURN count(n) AS 总人数;
+MATCH ()-[r:email_send]->() RETURN count(r) AS 邮件通信边数;
+MATCH (a:person)-[r:email_send]->(b:person)
+RETURN a, r, b
+LIMIT 200;
+```
+![111.png](./images/111.png)
+![222.png](./images/222.png)
+![333.png](./images/333.png)
 ## 三、实验原理
 ### 3.1 节点嵌入：Node2Vec
 Node2Vec 通过带偏置的随机游走生成节点序列，再用 Skip-gram with Negative Sampling（SGNS）学习低维向量。核心是二阶随机游走转移权重：
